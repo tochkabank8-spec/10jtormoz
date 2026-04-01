@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тормозные Диски</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0f1e 0%, #1a1a2e 50%, #16213e 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .header h1 {
+            font-size: 3.5em;
+            font-weight: 700;
+            background: linear-gradient(135deg, #00ffc8, #ff006e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            color: #888;
+            letter-spacing: 1px;
+        }
+
+        .discs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .disc-card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(0, 255, 200, 0.3);
+            border-radius: 15px;
+            padding: 30px 20px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .disc-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 200, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .disc-card:hover {
+            border-color: rgba(0, 255, 200, 0.8);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 30px rgba(0, 255, 200, 0.3);
+            transform: translateY(-10px);
+        }
+
+        .disc-card:hover::before {
+            left: 100%;
+        }
+
+        .disc-icon {
+            font-size: 4em;
+            margin-bottom: 15px;
+            animation: rotate 3s linear infinite;
+        }
+
+        .disc-card:nth-child(1) .disc-icon { animation-delay: 0s; }
+        .disc-card:nth-child(2) .disc-icon { animation-delay: -0.3s; }
+        .disc-card:nth-child(3) .disc-icon { animation-delay: -0.6s; }
+        .disc-card:nth-child(4) .disc-icon { animation-delay: -0.9s; }
+        .disc-card:nth-child(5) .disc-icon { animation-delay: -1.2s; }
+        .disc-card:nth-child(6) .disc-icon { animation-delay: -1.5s; }
+        .disc-card:nth-child(7) .disc-icon { animation-delay: -1.8s; }
+        .disc-card:nth-child(8) .disc-icon { animation-delay: -2.1s; }
+        .disc-card:nth-child(9) .disc-icon { animation-delay: -2.4s; }
+        .disc-card:nth-child(10) .disc-icon { animation-delay: -2.7s; }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .disc-number {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #00ffc8;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .disc-name {
+            font-size: 1.3em;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .disc-specs {
+            font-size: 0.9em;
+            color: #aaa;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .disc-status {
+            display: inline-block;
+            padding: 8px 15px;
+            background: rgba(0, 255, 200, 0.1);
+            border: 1px solid rgba(0, 255, 200, 0.5);
+            border-radius: 20px;
+            color: #00ffc8;
+            font-size: 0.85em;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(0, 255, 200, 0.2);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2.5em;
+            font-weight: 700;
+            background: linear-gradient(135deg, #00ffc8, #ff006e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: #888;
+            font-size: 0.95em;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(0, 255, 200, 0.2);
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5em;
+            }
+
+            .discs-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 20px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⚙️ ТОРМОЗНЫЕ ДИСКИ</h1>
+            <p>Полная система высокопроизводительного торможения</p>
+        </div>
+
+        <div class="discs-grid">
+            <div class="disc-card">
+                <div class="disc-icon">🔴</div>
+                <div class="disc-number">Диск 01</div>
+                <div class="disc-name">Передний Левый</div>
+                <div class="disc-specs">
+                    Диаметр: 330 мм<br>
+                    Толщина: 28 мм<br>
+                    Материал: Керамика
+                </div>
+                <div class="disc-status">✓ Активный</div>
+            </div>
+
+            <div class="disc-card">
+                <div class="disc-icon">🔴</div>
+                <div class="disc-number">Диск 02</div>
+                <div class="disc-name">Передний Правый</div>
+                <div class="disc-specs">
+                    Диаметр: 330 мм<br>
+                    Толщина: 28 мм<br>
+                    Материал: Керамика
+                </div>
+                <div class="disc-status">✓ Активный</div>
+            </div>
+
+            <div class="disc-card">
+                <div class="disc-icon">🔴</div>
+                <div class="disc-number">Диск 03</div>
+                <div class="disc-name">Задний Левый</div>
+                <div class="disc-specs">
+                    Диаметр: 300 мм<br>
+                    Толщина: 24 мм<br>
+                    Материал: Керамика
+                </div>
+                <div class="disc-status">✓ Активный</div>
+            </div>
+
+            <div class="disc-card">
+                <div class="disc-icon">🔴</div>
+                <div class="disc-number">Диск 04</div>
+                <div class="disc-name">Задний Правый</div>
+                <div class="disc-specs">
+                    Диаметр: 300 мм<br>
+                    Толщина: 24 мм<br>
+                    Материал: Керамика
+                </div>
+                <div class="disc-status">✓ Активный</div>
+            </div>
+
+            <div class="disc-card">
+                <div class="disc-icon">🔴</div>
+                <div class="disc-number">Диск 05</div>
+                <div class="disc-name">Вспомогательный 1</div>
+                <div class="disc-specs">
+                    Диаметр: 280 мм<br>
+                    Толщина: 22 мм<br>
+                    Материал: Композит
+                </div>
+                <div class="disc-status">✓ Активный</div>
+            </div>
+
+            <div class="disc-card">
+                <div class="disc-icon">🔴</div>
+                <div class="disc-number">Диск 06</div>
+                <div class="disc-name">Вспомогательный 2</div>
+                <div class="disc-specs">
+                    Диаметр: 280 мм<br>
+                    Толщина: 22 мм<br>
+                    Материал: Композит
+                </div>
+                <div class="disc-status">✓ Активный</div>
+            </div>
+
+            <div class="disc-card">
+                <div class="disc-icon">🔴</div>
+                <div class="disc-number">Диск 07</div>
+                <div class="disc-name">Резервный 1</div>
+                <div class="disc-specs">
+                    Диаметр: 330 мм<br>
+                    Толщина: 28 мм<br>
+                    Материал: Керамика
+                </div>
+                <div class="disc-status">⏸ Резерв</div>
+            </div>
+
+            <div class="disc-card">
+                <div class="disc-icon">🔴</div>
+                <div class="disc-number">Диск 08</div>
+                <div class="disc-name">Резервный 2</div>
+                <div class="disc-specs">
+                    Диаметр: 330 мм<br>
+                    Толщина: 28 мм<br>
+                    Материал: Керамика
+                </div>
+                <div class="disc-status">⏸ Резерв</div>
+            </div>
+
+            <div class="disc-card">
+                <div class="disc-icon">🔴</div>
+                <div class="disc-number">Диск 09</div>
+                <div class="disc-name">Спортивный 1</div>
+                <div class="disc-specs">
+                    Диаметр: 350 мм<br>
+                    Толщина: 30 мм<br>
+                    Материал: Карбон
+                </div>
+                <div class="disc-status">⚡ Спорт</div>
+            </div>
+
+            <div class="disc-card">
+                <div class="disc-icon">🔴</div>
+                <div class="disc-number">Диск 10</div>
+                <div class="disc-name">Спортивный 2</div>
+                <div class="disc-specs">
+                    Диаметр: 350 мм<br>
+                    Толщина: 30 мм<br>
+                    Материал: Карбон
+                </div>
+                <div class="disc-status">⚡ Спорт</div>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-value">10</div>
+                <div class="stat-label">Всего Дисков</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">6</div>
+                <div class="stat-label">Активных</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">330mm</div>
+                <div class="stat-label">Макс Диаметр</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">98%</div>
+                <div class="stat-label">Эффективность</div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2024 Premium Brake System | Высокопроизводительное торможение</p>
+        </div>
+    </div>
+</body>
+</html>
